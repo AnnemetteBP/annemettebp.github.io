@@ -1,0 +1,17 @@
+- name: Danish Foundation Models
+  category: Research collaboration
+  url: https://www.foundationmodels.dk/index.html
+  logo: /assets/projects/danish-foundation-models.png
+  description: A collaboration across Danish universities and research institutions developing open language models for Danish society.
+- name: AI Safety & Interpretability Lab
+  category: MIST project
+  url: https://aisilab.github.io/
+  wordmark: MIST
+  description: Understanding how language models work and behave, with the MIST project exploring scalable mechanistic interpretability for safe and trustworthy language model agents.
+  extra_label: Explore the MIST project
+  extra_url: https://aisilab.github.io/mist/
+- name: OdenseNLP
+  category: My research group at SDU
+  url: https://odensenlp.github.io/
+  logo: /assets/projects/odensenlp.png
+  description: Our Natural Language Processing group at the University of Southern Denmark, working on safe, efficient, and open NLP.

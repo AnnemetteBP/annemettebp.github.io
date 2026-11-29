@@ -1,0 +1,74 @@
+---
+layout: default
+---
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="personal-header">
+  <div class="personal-container header-inner">
+    <a class="personal-brand" href="{{ '/' | relative_url }}" aria-label="Annemette Brok Pirchert, home">
+      <img src="{{ site.logo | relative_url }}" alt="" width="56" height="58">
+      <span>Annemette <span class="brand-surname">Brok Pirchert</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#profiles">Profiles</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="personal-container">
+  <section class="personal-intro" id="about" aria-labelledby="intro-title">
+    <div class="intro-copy">
+      <p class="eyebrow">PhD fellow · University of Southern Denmark</p>
+      <h1 id="intro-title">Annemette<br>Brok Pirchert<span class="name-dot">.</span></h1>
+      <p class="intro-focus">Language models.<br>Efficiency. Interpretability.</p>
+      <div class="intro-description">{{ content }}</div>
+      <a class="personal-button" href="#projects">Explore my research community</a>
+    </div>
+    <figure class="personal-portrait">
+      <img src="{{ site.logo | relative_url }}" alt="Illustrated portrait of Annemette Brok Pirchert" width="464" height="476" fetchpriority="high">
+      <figcaption>Based in Odense, Denmark</figcaption>
+    </figure>
+  </section>
+  <section class="personal-projects" id="projects" aria-labelledby="projects-title">
+    <div class="section-heading">
+      <p class="eyebrow">Research & collaboration</p>
+      <h2 id="projects-title">The people and projects<br>I work with.</h2>
+      <p>Part of OdenseNLP at SDU, with connections across foundation models and AI safety.</p>
+    </div>
+    <div class="project-grid">
+      {% for project in site.data.projects %}
+      <article class="project-card">
+        <a class="project-identity" href="{{ project.url }}" aria-label="Visit {{ project.name | escape }}">
+          {% if project.logo %}
+          <img src="{{ project.logo | relative_url }}" alt="{{ project.name | escape }} logo" loading="lazy" width="200" height="100">
+          {% else %}
+          <span class="project-wordmark">{{ project.wordmark }}</span>
+          {% endif %}
+        </a>
+        <p class="project-category">{{ project.category }}</p>
+        <h3><a href="{{ project.url }}">{{ project.name }}</a></h3>
+        <p>{{ project.description }}</p>
+        {% if project.extra_url %}<a class="project-extra" href="{{ project.extra_url }}">{{ project.extra_label }}</a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="personal-profiles" id="profiles" aria-labelledby="profiles-title">
+    <div>
+      <p class="eyebrow">Elsewhere</p>
+      <h2 id="profiles-title">Find my work.<br>Get in touch.</h2>
+      <p>Publications, code, models, and professional connections.</p>
+    </div>
+    <nav class="profile-links" aria-label="Professional and research profiles">
+      {% for profile in site.data.profiles %}
+      <a href="{{ profile.url }}">{{ profile.name }}</a>
+      {% endfor %}
+    </nav>
+  </section>
+</main>
+<footer class="personal-footer">
+  <div class="personal-container">
+    <span>© {{ site.time | date: '%Y' }} Annemette Brok Pirchert</span>
+    <a href="https://odensenlp.github.io/">OdenseNLP · University of Southern Denmark</a>
+  </div>
+</footer>
